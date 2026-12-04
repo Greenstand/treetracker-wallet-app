@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { withBasePath } from "@/utils/basePath";
 import {
   Badge,
   BottomNavigation,
@@ -76,7 +77,7 @@ export default function BottomNavigationBar() {
             data-test="bottom-nav-send"
             icon={
               <Image
-                src="/assets/images/send.svg"
+                src={withBasePath("/assets/images/send.svg")}
                 alt="Send"
                 width={44}
                 height={44}

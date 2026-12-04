@@ -3,6 +3,7 @@
 import { Box, Button, Typography, Container } from "@mui/material";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { withBasePath } from "@/utils/basePath";
 
 export default function AccountCreatedConfirmation() {
   const router = useRouter();
@@ -49,7 +50,7 @@ export default function AccountCreatedConfirmation() {
             position: "relative",
           }}>
           <Image
-            src="/assets/images/account-created.png"
+            src={withBasePath("/assets/images/account-created.png")}
             alt="Account created"
             fill
             style={{ objectFit: "contain" }}

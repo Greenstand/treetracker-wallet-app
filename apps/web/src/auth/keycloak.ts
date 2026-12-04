@@ -1,6 +1,5 @@
 import Keycloak from "keycloak-js";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+import { basePath } from "@/utils/basePath";
 
 // Single keycloak-js instance for the app (browser-only). Mirrors the pattern used
 // by treetracker-admin-client: a public client + PKCE, hosted login/registration.
