@@ -16,6 +16,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { toPlainText } from "@/utils/plainText";
 import { walletFieldError } from "@/utils/walletFields";
+import { withBasePath } from "@/utils/basePath";
 import {
   useGetWallets,
   useUpdateWallet,
@@ -177,7 +178,7 @@ function CustomizeWallet() {
       // router.push() may reuse cached data and show outdated display_name/about.
       setTimeout(() => {
         window.location.assign(
-          `/wallet/details?name=${encodeURIComponent(name)}`,
+          withBasePath(`/wallet/details?name=${encodeURIComponent(name)}`),
         );
       }, 2000);
     } catch (e) {

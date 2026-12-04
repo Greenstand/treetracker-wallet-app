@@ -1,4 +1,5 @@
 import Keycloak from "keycloak-js";
+import { basePath } from "@/utils/basePath";
 
 // Single keycloak-js instance for the app (browser-only). Mirrors the pattern used
 // by treetracker-admin-client: a public client + PKCE, hosted login/registration.
@@ -85,7 +86,7 @@ export function initKeycloak(): Promise<boolean> {
 
 const callbackUri = () =>
   typeof window !== "undefined"
-    ? `${window.location.origin}/auth/callback`
+    ? `${window.location.origin}${basePath}/auth/callback`
     : undefined;
 
 export function login(): void {
@@ -99,7 +100,7 @@ export function register(): void {
 export function logout(): void {
   const redirectUri =
     typeof window !== "undefined"
-      ? `${window.location.origin}/login`
+      ? `${window.location.origin}${basePath}/login`
       : undefined;
   getKeycloak()?.logout({ redirectUri });
 }
