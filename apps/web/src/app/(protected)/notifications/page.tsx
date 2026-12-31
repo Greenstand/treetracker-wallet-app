@@ -33,7 +33,7 @@ export default function Notifications() {
           </Box>
         )}
 
-        {incoming.map((t) => (
+        {incoming.map(t => (
           <Paper
             key={t.id}
             data-test={`notification-item-${t.id}`}
@@ -42,18 +42,21 @@ export default function Notifications() {
                 `/notifications/details?id=${encodeURIComponent(t.id)}`,
               )
             }
-            sx={{ p: 2, cursor: "pointer", "&:hover": { bgcolor: "grey.50" } }}
-          >
+            sx={{ p: 2, cursor: "pointer", "&:hover": { bgcolor: "grey.50" } }}>
             <Stack direction="row" spacing={2} alignItems="center">
               <Avatar sx={{ bgcolor: "green" }}>
                 <NotificationsOutlinedIcon />
               </Avatar>
               <Box sx={{ flexGrow: 1, minWidth: 0 }}>
                 <Typography variant="body1" fontWeight={600}>
-                  Pending token from {t.source_wallet ?? "another wallet"}
+                  {(t.token_count ?? 1) === 1
+                    ? "Pending token"
+                    : "Pending tokens"}{" "}
+                  from {t.source_wallet ?? "another wallet"}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
-                  {t.token_count ?? 1} token(s) to{" "}
+                  {t.token_count ?? 1}{" "}
+                  {(t.token_count ?? 1) === 1 ? "token" : "tokens"} to{" "}
                   {t.destination_wallet ?? "your wallet"} — tap to review and
                   accept
                 </Typography>

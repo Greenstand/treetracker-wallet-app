@@ -90,13 +90,14 @@ function MessageDetail() {
         startIcon={<ArrowBackIcon />}
         onClick={() => router.push("/notifications")}
         sx={{ color: "green" }}
-        data-test="message-detail-back"
-      >
+        data-test="message-detail-back">
         Back
       </Button>
 
       <Typography variant="h6" fontWeight={600}>
-        Pending token
+        {(transfer?.token_count ?? 1) === 1
+          ? "Pending token"
+          : "Pending tokens"}
       </Typography>
 
       <Divider sx={{ my: 2 }} />
@@ -106,8 +107,7 @@ function MessageDetail() {
         <Typography
           variant="body2"
           color="error"
-          data-test="message-detail-error"
-        >
+          data-test="message-detail-error">
           {error}
         </Typography>
       )}
@@ -137,8 +137,7 @@ function MessageDetail() {
             <Typography
               variant="body2"
               color="error"
-              data-test="message-accept-error"
-            >
+              data-test="message-accept-error">
               {actionError}
             </Typography>
           )}
@@ -149,8 +148,7 @@ function MessageDetail() {
             disabled={busy !== null || isLoading}
             onClick={onAccept}
             sx={{ mt: 2, textTransform: "uppercase" }}
-            data-test="message-accept"
-          >
+            data-test="message-accept">
             {busy === "accept" ? "Accepting…" : "Accept"}
           </Button>
           <Button
@@ -161,8 +159,7 @@ function MessageDetail() {
             disabled={busy !== null || isLoading}
             onClick={() => setConfirmOpen(true)}
             sx={{ mt: 1.5, textTransform: "uppercase" }}
-            data-test="message-decline"
-          >
+            data-test="message-decline">
             {busy === "decline" ? "Declining…" : "Decline"}
           </Button>
         </>
@@ -177,8 +174,7 @@ function MessageDetail() {
             variant="outlined"
             onClick={() => router.push("/notifications")}
             sx={{ mt: 2, color: "green", borderColor: "green" }}
-            data-test="declined-back"
-          >
+            data-test="declined-back">
             Back to notifications
           </Button>
         </Box>
@@ -199,8 +195,7 @@ function MessageDetail() {
               )
             }
             sx={{ mt: 2, color: "green", borderColor: "green" }}
-            data-test="received-view-wallet"
-          >
+            data-test="received-view-wallet">
             View your wallet
           </Button>
         </Box>
@@ -220,8 +215,7 @@ function MessageDetail() {
             onClick={() => setConfirmOpen(false)}
             variant="text"
             sx={{ fontWeight: 600 }}
-            data-test="message-decline-cancel"
-          >
+            data-test="message-decline-cancel">
             KEEP
           </Button>
           <Button
@@ -229,8 +223,7 @@ function MessageDetail() {
             variant="outlined"
             color="error"
             sx={{ fontWeight: 600 }}
-            data-test="message-decline-confirm"
-          >
+            data-test="message-decline-confirm">
             DECLINE
           </Button>
         </DialogActions>
