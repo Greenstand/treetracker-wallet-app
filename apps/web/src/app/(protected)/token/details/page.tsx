@@ -30,6 +30,7 @@ function TokenDetails() {
   const router = useRouter();
   const id = params?.get("id") ?? "";
   const wallet = params?.get("wallet") ?? "";
+  const transferId = params?.get("transferId") ?? "";
 
   const { token, isTokenLoading, error } = useGetToken(id);
   const { transactions, isLoading: isTxLoading } = useGetTokenTransactions(id);
@@ -44,12 +45,13 @@ function TokenDetails() {
           router.push(
             wallet
               ? `/wallet/details?name=${encodeURIComponent(wallet)}`
-              : "/wallet",
+              : transferId
+                ? `/transfers/details?id=${encodeURIComponent(transferId)}`
+                : "/wallet",
           )
         }
         sx={{ color: "green" }}
-        data-test="token-details-back"
-      >
+        data-test="token-details-back">
         Back
       </Button>
 
@@ -65,8 +67,7 @@ function TokenDetails() {
             target="_blank"
             rel="noopener noreferrer"
             data-test="token-location-link"
-            sx={{ color: "green" }}
-          >
+            sx={{ color: "green" }}>
             <LocationOnIcon />
           </IconButton>
         </Tooltip>
@@ -79,8 +80,7 @@ function TokenDetails() {
         <Typography
           variant="body2"
           color="error"
-          data-test="token-details-error"
-        >
+          data-test="token-details-error">
           {error}
         </Typography>
       )}

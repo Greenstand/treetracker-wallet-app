@@ -28,8 +28,7 @@ function TransferDetails() {
         startIcon={<ArrowBackIcon />}
         onClick={() => router.push("/transfers")}
         sx={{ color: "green" }}
-        data-test="transfer-details-back"
-      >
+        data-test="transfer-details-back">
         Back
       </Button>
 
@@ -41,7 +40,10 @@ function TransferDetails() {
 
       {isLoading && <Typography variant="body2">Loading…</Typography>}
       {error && (
-        <Typography variant="body2" color="error" data-test="transfer-details-error">
+        <Typography
+          variant="body2"
+          color="error"
+          data-test="transfer-details-error">
           {error}
         </Typography>
       )}
@@ -57,7 +59,8 @@ function TransferDetails() {
               <Chip size="small" label={transfer.state} />
             </Stack>
             <Typography variant="body2" color="text.secondary">
-              {transfer.source_wallet ?? "—"} → {transfer.destination_wallet ?? "—"}
+              {transfer.source_wallet ?? "—"} →{" "}
+              {transfer.destination_wallet ?? "—"}
             </Typography>
             <Typography variant="body2" color="text.secondary">
               Tokens: {transfer.token_count ?? tokens.length}
@@ -85,13 +88,16 @@ function TransferDetails() {
             No individual tokens listed.
           </Typography>
         )}
-        {tokens.map((t) => (
+        {tokens.map(t => (
           <Paper
             key={t.id}
             sx={{ p: 1.5, cursor: "pointer" }}
             data-test={`transfer-token-${t.id}`}
-            onClick={() => router.push(`/token/details?id=${t.id}`)}
-          >
+            onClick={() =>
+              router.push(
+                `/token/details?id=${encodeURIComponent(t.id)}&transferId=${encodeURIComponent(id)}`,
+              )
+            }>
             <Typography variant="body2">{t.id}</Typography>
           </Paper>
         ))}
