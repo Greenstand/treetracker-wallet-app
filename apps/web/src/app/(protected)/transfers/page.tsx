@@ -21,6 +21,10 @@ import {
   ActionTokenSummary,
 } from "@treetracker/wallet";
 
+function formatTokenCount(count: number): string {
+  return `${count} ${count === 1 ? "token" : "tokens"}`;
+}
+
 function TransferRow({
   t,
   direction,
@@ -40,20 +44,18 @@ function TransferRow({
     <Paper
       sx={{ p: 2, cursor: onClick ? "pointer" : "default" }}
       data-test={`transfer-item-${t.id}`}
-      onClick={onClick}
-    >
+      onClick={onClick}>
       <Stack
         direction="row"
         alignItems="center"
         justifyContent="space-between"
-        spacing={1}
-      >
+        spacing={1}>
         <Box sx={{ minWidth: 0 }}>
           <Typography variant="body2" fontWeight={600} noWrap>
             {t.source_wallet ?? "—"} → {t.destination_wallet ?? "—"}
           </Typography>
           <Typography variant="caption" color="text.secondary">
-            {t.token_count ?? 0} token(s)
+            {formatTokenCount(t.token_count ?? 0)}
             {t.created_at
               ? ` · ${new Date(t.created_at).toLocaleString()}`
               : ""}
@@ -69,12 +71,11 @@ function TransferRow({
             <Button
               size="small"
               variant="contained"
-              onClick={(e) => {
+              onClick={e => {
                 e.stopPropagation();
                 onAccept();
               }}
-              data-test={`transfer-accept-${t.id}`}
-            >
+              data-test={`transfer-accept-${t.id}`}>
               Accept
             </Button>
           )}
@@ -82,12 +83,11 @@ function TransferRow({
             <Button
               size="small"
               color="error"
-              onClick={(e) => {
+              onClick={e => {
                 e.stopPropagation();
                 onDecline();
               }}
-              data-test={`transfer-decline-${t.id}`}
-            >
+              data-test={`transfer-decline-${t.id}`}>
               Decline
             </Button>
           )}
@@ -95,12 +95,11 @@ function TransferRow({
             <Button
               size="small"
               color="error"
-              onClick={(e) => {
+              onClick={e => {
                 e.stopPropagation();
                 onCancel();
               }}
-              data-test={`transfer-cancel-${t.id}`}
-            >
+              data-test={`transfer-cancel-${t.id}`}>
               Cancel
             </Button>
           )}
@@ -162,11 +161,10 @@ function ShareLinkRow({
         direction="row"
         alignItems="center"
         justifyContent="space-between"
-        spacing={1}
-      >
+        spacing={1}>
         <Box sx={{ minWidth: 0 }}>
           <Typography variant="body2" fontWeight={600} noWrap>
-            {link.token_count} token(s)
+            {formatTokenCount(link.token_count)}
           </Typography>
           <Typography variant="caption" color="text.secondary">
             {link.state === "active"
@@ -187,8 +185,7 @@ function ShareLinkRow({
               size="small"
               color="error"
               onClick={onCancel}
-              data-test={`share-link-cancel-${link.id}`}
-            >
+              data-test={`share-link-cancel-${link.id}`}>
               Cancel
             </Button>
           )}
@@ -227,15 +224,15 @@ export default function TransfersPage() {
   const [actionError, setActionError] = useState<string | null>(null);
 
   const myWallets = useMemo(
-    () => new Set(wallets.map((w) => (w as Wallet).name).filter(Boolean)),
+    () => new Set(wallets.map(w => (w as Wallet).name).filter(Boolean)),
     [wallets],
   );
 
   const incoming = pending.filter(
-    (t) => t.destination_wallet && myWallets.has(t.destination_wallet),
+    t => t.destination_wallet && myWallets.has(t.destination_wallet),
   );
   const outgoing = pending.filter(
-    (t) => t.source_wallet && myWallets.has(t.source_wallet),
+    t => t.source_wallet && myWallets.has(t.source_wallet),
   );
 
   const run = (fn: (id: string) => Promise<void>) => async (id: string) => {
@@ -264,8 +261,7 @@ export default function TransfersPage() {
         <Button
           variant="text"
           onClick={() => router.push("/send")}
-          sx={{ color: "green" }}
-        >
+          sx={{ color: "green" }}>
           + Send
         </Button>
       </Stack>
@@ -275,8 +271,7 @@ export default function TransfersPage() {
           variant="body2"
           color="error"
           sx={{ mt: 1 }}
-          data-test="transfers-action-error"
-        >
+          data-test="transfers-action-error">
           {actionError}
         </Typography>
       )}
@@ -292,7 +287,7 @@ export default function TransfersPage() {
           onRetry={reloadPending}
           testId="transfers-incoming-error"
         />
-        {incoming.map((t) => (
+        {incoming.map(t => (
           <TransferRow
             key={t.id}
             t={t}
@@ -315,7 +310,7 @@ export default function TransfersPage() {
           onRetry={reloadPending}
           testId="transfers-outgoing-error"
         />
-        {outgoing.map((t) => (
+        {outgoing.map(t => (
           <TransferRow key={t.id} t={t} onCancel={() => run(cancel)(t.id)} />
         ))}
       </Stack>
@@ -331,7 +326,7 @@ export default function TransfersPage() {
           onRetry={reloadLinks}
           testId="transfers-share-links-error"
         />
-        {links.map((link) => (
+        {links.map(link => (
           <ShareLinkRow
             key={link.id}
             link={link}
@@ -353,7 +348,7 @@ export default function TransfersPage() {
           onRetry={reloadHistory}
           testId="transfers-history-error"
         />
-        {history.map((t) => (
+        {history.map(t => (
           <TransferRow
             key={t.id}
             t={t}
